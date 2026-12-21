@@ -10,7 +10,7 @@ gtag('js', new Date());
 gtag('config', 'G-4PCFSEQJZ1');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stephen Parsons — Christian country / worship storyteller</title>
+<title>Stephen Parsons â Christian country / worship storyteller</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,6 +226,9 @@ a{color:inherit}
 .album-header-row .album-badge{margin-bottom:0;flex-shrink:0}
 .album-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,2.8vw,2.2rem);font-weight:400;color:var(--white);line-height:1.15;margin-bottom:0}
 .album-artist-inline{font-family:'Cormorant Garamond',serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.album-share-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;flex-shrink:0}
+.album-share-btn svg{width:13px;height:13px;fill:currentColor}
+.album-share-btn:hover{opacity:.7}
 .album-badge{font-family:'Cormorant Garamond',serif;display:inline-block;font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:.28rem .85rem;margin-bottom:1.2rem}
 .latest-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:400;color:var(--white);line-height:1.12;margin-bottom:.4rem;text-transform:none}
 .latest-sub,.album-artist{font-family:'Cormorant Garamond',serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
@@ -919,7 +922,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 
 @media(min-width:601px){
 @media(max-width:600px){
-  /* ── Phone layout ── */
+  /* ââ Phone layout ââ */
   .latest-inner{
     display:flex !important;
     flex-direction:column !important;
@@ -1038,7 +1041,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var(--video-bg) center center / cover fixed no-repeat,transparent!important;padding:2.35rem 2rem 2.75rem!important;}
 } /* end @media min-width:601px */
 
-/* ═══ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything ═══ */
+/* âââ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything âââ */
 @media only screen and (max-width:600px){
   /* Album layout - force flex column for ALL variants */
   .album-layout{
@@ -1120,6 +1123,21 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   .latest-info{order:1!important;width:100%!important}
 }
 
+.egg-badge{background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;font-size:1rem;padding:.3rem .6rem;margin-left:.75rem;border-radius:4px}
+.egg-badge:hover{background:var(--accent-glow)}
+.egg-player-hint{background:none;border:none;color:var(--accent);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;cursor:pointer;padding:0;margin-top:.3rem;display:none}
+.egg-alt-btn{display:flex !important;align-items:center;justify-content:center;width:28px;height:28px;padding:0;background:transparent;border:1px dashed var(--accent);color:var(--accent);font-size:.6rem;cursor:pointer;margin-left:.4rem}
+.egg-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.egg-modal{position:relative;max-width:420px;width:100%;background:var(--black);border:1px solid var(--accent);padding:2rem;color:var(--cream)}
+.egg-modal-close{position:absolute;top:.5rem;right:.75rem;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer}
+.egg-modal h3{margin:0 0 1rem;font-size:1rem;letter-spacing:.03em;line-height:1.4}
+.egg-modal input{width:100%;margin-bottom:.6rem;padding:.5rem;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--cream);box-sizing:border-box}
+.egg-modal button.egg-submit{background:var(--accent);color:var(--black);border:none;padding:.6rem 1.2rem;cursor:pointer;font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em}
+.egg-modal .egg-hint-link{display:inline-block;margin:.25rem 0 .5rem;font-size:.7rem;text-decoration:underline;cursor:pointer;color:var(--accent)}
+.egg-modal .egg-feedback{font-size:.78rem;margin-top:.5rem;min-height:1.1em}
+.egg-toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--black);border:1px solid var(--accent);color:var(--cream);padding:.6rem 1.2rem;font-size:.78rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:998;max-width:90vw;text-align:center}
+.egg-toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+
 </style>
 </head>
 <body>
@@ -1188,6 +1206,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
     <div>
       <div id="p-title" class="p-title"></div>
       <div id="p-sub" class="p-sub"></div>
+      <button id="egg-player-hint" class="egg-player-hint" onclick="eggHintForCurrentSong()" style="display:none">Need a hint?</button>
     </div>
   </div>
   <div class="p-controls">
@@ -1206,8 +1225,15 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   <div class="p-extra"><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85"></div>
 </div>
 
+<div id="egg-modal-backdrop" class="egg-modal-backdrop" style="display:none" onclick="if(event.target===this) closeEggModal()">
+  <div class="egg-modal">
+    <button class="egg-modal-close" onclick="closeEggModal()" aria-label="Close">&times;</button>
+    <div id="egg-modal-body"></div>
+  </div>
+</div>
+
 <audio id="audio"></audio>
-<script id="artist-data" type="application/json">{"artist":{"id":"stephen-parsons","name":"Stephen Parsons","genre":"Christian country / worship storyteller","tagline":"Raw. Honest. No filter.","bio":"Raw. Honest. No filter.","theme":"worship_gold","logo":"images/logos/stephen-parsons-logo.png","hero":"images/artist/stephen-parsons-hero-photo.png","discographyBg":"images/artist/stephen-parsons-discography-bg.png","videoBg":"images/artist/stephen-parsons-video-bg.png","photos":["images/artist/stephen-parsons-photo-1.png","images/artist/stephen-parsons-photo-2.png","images/artist/stephen-parsons-photo-3.png"]},"latest":{"title":"Finally at Peace","artist":"Stephen Parsons","album":"Miles from Yesterday","type":"Latest Single","cover":"images/covers/stephen-parsons-finally-at-peace-cover.png","image":"images/covers/stephen-parsons-finally-at-peace-cover.png","audio":"https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1","videos":[]},"songs":[{"id":"stephen-parsons-trust-your-heart","num":"01","title":"Trust Your Heart","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":1,"albumOrder":1,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"album track","isLatest":false,"cover":"images/covers/stephen-parsons-trust-your-heart-cover.png","audio":"https://www.dropbox.com/scl/fi/8fy0yp9c22rykx23a0p9y/stephen-parsons-trust-your-heart-mp3.mp3?rlkey=9ijcdz8twklzjzdmz2yrqtqhd&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/8fy0yp9c22rykx23a0p9y/stephen-parsons-trust-your-heart-mp3.mp3?rlkey=9ijcdz8twklzjzdmz2yrqtqhd&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"stephen-parsons-enjoy-the-ride","num":"02","title":"Enjoy the Ride","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":2,"albumOrder":2,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"album track","isLatest":false,"cover":"images/covers/stephen-parsons-enjoy-the-ride-cover.png","audio":"https://www.dropbox.com/scl/fi/zcpj2mipxvvhkmtokuwwg/stephen-parsons-enjoy-the-ride-mp3.mp3?rlkey=716hf79rpjrv2dht9arl9vtqw&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/zcpj2mipxvvhkmtokuwwg/stephen-parsons-enjoy-the-ride-mp3.mp3?rlkey=716hf79rpjrv2dht9arl9vtqw&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{"spotify":"","apple":"","youtubeMusic":""}},{"id":"stephen-parsons-barefoot-days","num":"03","title":"Barefoot Days","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":3,"albumOrder":3,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/barefoot-days_-sunset-ride.png","audio":"https://www.dropbox.com/scl/fi/7578xlf42jxzfom8oloxe/stephen-parsons-barefoot-days-MP3-mastered.mp3?rlkey=zcdprtlprshkv3usd0turjciv&st=rorq9yvt&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/7578xlf42jxzfom8oloxe/stephen-parsons-barefoot-days-MP3-mastered.mp3?rlkey=zcdprtlprshkv3usd0turjciv&st=rorq9yvt&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{"spotify":"","apple":"","youtubeMusic":""}},{"id":"stephen-parsons-nothing-left-in-these-lungs","num":"04","title":"Nothing Left in These Lungs","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":4,"albumOrder":4,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-nothing-left-in-these-lungs-cover.png","audio":"https://www.dropbox.com/scl/fi/bwbd0r22779kl9cdrig0z/stephen-parsons-nothing-left-in-these-lungs-MP3-mastered.mp3?rlkey=36edbdvhe8qfdf2ixur6xnohb&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/bwbd0r22779kl9cdrig0z/stephen-parsons-nothing-left-in-these-lungs-MP3-mastered.mp3?rlkey=36edbdvhe8qfdf2ixur6xnohb&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{"spotify":"","apple":"","youtubeMusic":""}},{"id":"stephen-parsons-cowboy-through-and-through","num":"05","title":"Cowboy Through and Through","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":5,"albumOrder":5,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-cowboy-through-and-through-cover.png","audio":"https://www.dropbox.com/scl/fi/z56vjan2o019rbk161cys/stephen-parsons-cowboy-through-and-through-MP3-mastered.mp3?rlkey=9ucwj4n7sfbmgbmm5p9xq0gtg&st=v86ipcy3&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/z56vjan2o019rbk161cys/stephen-parsons-cowboy-through-and-through-MP3-mastered.mp3?rlkey=9ucwj4n7sfbmgbmm5p9xq0gtg&st=v86ipcy3&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"stephen-parsons-goodbye-road","num":"06","title":"Goodbye Road","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":6,"albumOrder":6,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-goodbye-road-cover.png","audio":"https://www.dropbox.com/scl/fi/ibyrkueudq6j8ea49g9cb/version-2-stephen-parsons-goodbye-road-MP3-mastered.mp3?rlkey=m8yru8tt1zm72xyqbzvhmecjo&st=ykonh86y&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/ibyrkueudq6j8ea49g9cb/version-2-stephen-parsons-goodbye-road-MP3-mastered.mp3?rlkey=m8yru8tt1zm72xyqbzvhmecjo&st=ykonh86y&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{"spotify":"","apple":"","youtubeMusic":""}},{"id":"stephen-parsons-finally-at-peace","num":"07","title":"Finally at Peace","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":7,"albumOrder":7,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"single","isLatest":true,"cover":"images/covers/stephen-parsons-finally-at-peace-cover.png","audio":"https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":true,"explicit":false,"tags":[],"streaming":{}},{"id":"stephen-parsons-hold-on","num":"08","title":"Hold On","artist":"Stephen Parsons","album":"Miles from Yesterday","trackNumber":8,"albumOrder":8,"albumCover":"images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-hold-on-cover.png","audio":"https://www.dropbox.com/scl/fi/fd562o12izhqjv7sv5n2m/stephen-parsons-hold-on-MP3-mastered.mp3?rlkey=mukhbh1mjpm2gkgrbjxvxvpum&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/fd562o12izhqjv7sv5n2m/stephen-parsons-hold-on-MP3-mastered.mp3?rlkey=mukhbh1mjpm2gkgrbjxvxvpum&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"calling_in_the_silence","num":"09","title":"Calling in the Silence","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":1,"albumOrder":1,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-calling-in-the-silence.png","audio":"https://www.dropbox.com/scl/fi/qifps9vrox4dbkrsf4k5u/stephen-parsons-calling-in-the-silence-mp3.mp3?rlkey=7zz2iut6s3n23sbf8q23rot2s&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/qifps9vrox4dbkrsf4k5u/stephen-parsons-calling-in-the-silence-mp3.mp3?rlkey=7zz2iut6s3n23sbf8q23rot2s&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"rise_up","num":"10","title":"Rise Up","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":2,"albumOrder":2,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-rise-up-cover.png","audio":"https://www.dropbox.com/scl/fi/fgz0bbtwwf0e9wlkm8org/stephen-parsons-rise-up-mp3.mp3?rlkey=6yh8ebyatwtvovct94a9nj4xn&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/fgz0bbtwwf0e9wlkm8org/stephen-parsons-rise-up-mp3.mp3?rlkey=6yh8ebyatwtvovct94a9nj4xn&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"love_for_eternity","num":"11","title":"Love for Eternity","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":3,"albumOrder":3,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-love-for-eternity-cover.png","audio":"https://www.dropbox.com/scl/fi/ykzghssn5bi44z14r0fhb/stephen-parsons-love-for-eternity-mp3.mp3?rlkey=71rtz64wtlfemaydj937xtel9&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/ykzghssn5bi44z14r0fhb/stephen-parsons-love-for-eternity-mp3.mp3?rlkey=71rtz64wtlfemaydj937xtel9&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"stephen-parsons-just-move-on","num":"12","title":"Just Move On","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":4,"albumOrder":4,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"album track","isLatest":false,"cover":"images/covers/stephen-parsons-just-move-on-cover.png","audio":"https://www.dropbox.com/scl/fi/0jh7i1oix1yhh5jyc51n2/just-move-on.mp3?rlkey=duqmyacqvmc1ghcqeb8pkrs8k&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/0jh7i1oix1yhh5jyc51n2/just-move-on.mp3?rlkey=duqmyacqvmc1ghcqeb8pkrs8k&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"run_to_his_heart","num":"13","title":"Run to His Heart","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":5,"albumOrder":5,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-run-to-his-heart-cover.png","audio":"https://www.dropbox.com/scl/fi/k18bdosdhrhi0kggek6q0/stephen-parsons-run-to-his-heart-mp3.mp3?rlkey=2xp47q5q2ysrsgke184sx8rau&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/k18bdosdhrhi0kggek6q0/stephen-parsons-run-to-his-heart-mp3.mp3?rlkey=2xp47q5q2ysrsgke184sx8rau&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"thank_you_mom_and_dad","num":"14","title":"Thank You Mom and Dad","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":6,"albumOrder":6,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-thank-you-mom-and-dad-cover.png","audio":"https://www.dropbox.com/scl/fi/09pimczovbjl5bbjqoxjf/stephen-parsons-thank-you-mom-and-dad-mp3.mp3?rlkey=v5qac8t8s945oe016y1p2lnej&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/09pimczovbjl5bbjqoxjf/stephen-parsons-thank-you-mom-and-dad-mp3.mp3?rlkey=v5qac8t8s945oe016y1p2lnej&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"wide_open_silence","num":"15","title":"Wide Open Silence","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":7,"albumOrder":7,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-wide-open-silence-cover.png","audio":"https://www.dropbox.com/scl/fi/4wt3mx9s3woo05d7ff5ei/stephen-parsons-wide-open-silence-mp3.mp3?rlkey=xak7nxx0xb0s9ivrn6azgpbt8&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/4wt3mx9s3woo05d7ff5ei/stephen-parsons-wide-open-silence-mp3.mp3?rlkey=xak7nxx0xb0s9ivrn6azgpbt8&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"moms_love","num":"16","title":"Mom's Love","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":8,"albumOrder":8,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-moms-love-cover.png","audio":"https://www.dropbox.com/scl/fi/hz1ptkb0eyj06hxe34jvi/stephen-parsons-moms-love-mp3.mp3?rlkey=n4h4u0b64mikukb5inkomx6am&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/hz1ptkb0eyj06hxe34jvi/stephen-parsons-moms-love-mp3.mp3?rlkey=n4h4u0b64mikukb5inkomx6am&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"my_daughters_heart","num":"17","title":"My Daughter's Heart","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":9,"albumOrder":9,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-my-daughters-heart-cover.png","audio":"https://www.dropbox.com/scl/fi/czv2skkkp8c3nggo8ngml/stephen-parsons-my-daughters-heart-mp3.mp3?rlkey=keaw0zy3n5zk60igwk8mchqc5&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/czv2skkkp8c3nggo8ngml/stephen-parsons-my-daughters-heart-mp3.mp3?rlkey=keaw0zy3n5zk60igwk8mchqc5&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"done_with_the_damage","num":"18","title":"Done With The Damage","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":10,"albumOrder":10,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-done-with-the-damage-cover.png","audio":"https://www.dropbox.com/scl/fi/oww767j5mv9zhebw4qnqh/stephen-parsons-done-with-the-damage.mp3.mp3?rlkey=m50njubs1y0k40ijrttlkw1ts&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/oww767j5mv9zhebw4qnqh/stephen-parsons-done-with-the-damage.mp3.mp3?rlkey=m50njubs1y0k40ijrttlkw1ts&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"stephen-parsons-here-and-now","num":"19","title":"Here and Now","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":11,"albumOrder":11,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"album track","isLatest":false,"cover":"images/covers/stephen-parsons-here-and-now-cover.png","audio":"https://www.dropbox.com/scl/fi/6xy8sv8sze431x44kj3j7/stephen-parsons-here-and-now-mp3.mp3?rlkey=5axs5kd0363obn4i6gjanufba&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/6xy8sv8sze431x44kj3j7/stephen-parsons-here-and-now-mp3.mp3?rlkey=5axs5kd0363obn4i6gjanufba&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{"spotify":"","apple":"","youtubeMusic":""}},{"id":"stephen-parsons-finally-alive","num":"20","title":"Finally Alive","artist":"Stephen Parsons","album":"Touches of the Heart","trackNumber":12,"albumOrder":12,"albumCover":"images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/stephen-parsons-finally-alive-cover.png","audio":"https://www.dropbox.com/scl/fi/0ernzio6gq5ttmywlvkr0/stephen-parsons-finally-alive-mp3.mp3?rlkey=mv3dasyg5uxx2sqv1q1fi48mv&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/0ernzio6gq5ttmywlvkr0/stephen-parsons-finally-alive-mp3.mp3?rlkey=mv3dasyg5uxx2sqv1q1fi48mv&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{"spotify":"","apple":"","youtubeMusic":""}}],"hasVideoSection":true}</script>
+<script id="artist-data" type="application/json">{"artist": {"id": "stephen-parsons", "name": "Stephen Parsons", "genre": "Christian country / worship storyteller", "tagline": "Raw. Honest. No filter.", "bio": "Raw. Honest. No filter.", "theme": "worship_gold", "logo": "images/logos/stephen-parsons-logo.png", "hero": "images/artist/stephen-parsons-hero-photo.png", "discographyBg": "images/artist/stephen-parsons-discography-bg.png", "videoBg": "images/artist/stephen-parsons-video-bg.png", "photos": ["images/artist/stephen-parsons-photo-1.png", "images/artist/stephen-parsons-photo-2.png", "images/artist/stephen-parsons-photo-3.png"]}, "latest": {"title": "Finally at Peace", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "type": "Latest Single", "cover": "images/covers/stephen-parsons-finally-at-peace-cover.png", "image": "images/covers/stephen-parsons-finally-at-peace-cover.png", "audio": "https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1", "videos": []}, "songs": [{"id": "stephen-parsons-trust-your-heart", "num": "01", "title": "Trust Your Heart", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 1, "albumOrder": 1, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "album track", "isLatest": false, "cover": "images/covers/stephen-parsons-trust-your-heart-cover.png", "audio": "https://www.dropbox.com/scl/fi/8fy0yp9c22rykx23a0p9y/stephen-parsons-trust-your-heart-mp3.mp3?rlkey=9ijcdz8twklzjzdmz2yrqtqhd&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/8fy0yp9c22rykx23a0p9y/stephen-parsons-trust-your-heart-mp3.mp3?rlkey=9ijcdz8twklzjzdmz2yrqtqhd&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "stephen-parsons-enjoy-the-ride", "num": "02", "title": "Enjoy the Ride", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 2, "albumOrder": 2, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "album track", "isLatest": false, "cover": "images/covers/stephen-parsons-enjoy-the-ride-cover.png", "audio": "https://www.dropbox.com/scl/fi/zcpj2mipxvvhkmtokuwwg/stephen-parsons-enjoy-the-ride-mp3.mp3?rlkey=716hf79rpjrv2dht9arl9vtqw&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/zcpj2mipxvvhkmtokuwwg/stephen-parsons-enjoy-the-ride-mp3.mp3?rlkey=716hf79rpjrv2dht9arl9vtqw&raw=1", "videos": [{"youtube": "https://youtu.be/sQ5LEr7sf04", "title": "Official Video", "order": 1}], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "stephen-parsons-barefoot-days", "num": "03", "title": "Barefoot Days", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 3, "albumOrder": 3, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/barefoot-days_-sunset-ride.png", "audio": "https://www.dropbox.com/scl/fi/7578xlf42jxzfom8oloxe/stephen-parsons-barefoot-days-MP3-mastered.mp3?rlkey=zcdprtlprshkv3usd0turjciv&st=rorq9yvt&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/7578xlf42jxzfom8oloxe/stephen-parsons-barefoot-days-MP3-mastered.mp3?rlkey=zcdprtlprshkv3usd0turjciv&st=rorq9yvt&raw=1", "videos": [], "includeOnRadio": false, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "stephen-parsons-nothing-left-in-these-lungs", "num": "04", "title": "Nothing Left in These Lungs", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 4, "albumOrder": 4, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-nothing-left-in-these-lungs-cover.png", "audio": "https://www.dropbox.com/scl/fi/bwbd0r22779kl9cdrig0z/stephen-parsons-nothing-left-in-these-lungs-MP3-mastered.mp3?rlkey=36edbdvhe8qfdf2ixur6xnohb&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/bwbd0r22779kl9cdrig0z/stephen-parsons-nothing-left-in-these-lungs-MP3-mastered.mp3?rlkey=36edbdvhe8qfdf2ixur6xnohb&raw=1", "videos": [], "includeOnRadio": false, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "stephen-parsons-cowboy-through-and-through", "num": "05", "title": "Cowboy Through and Through", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 5, "albumOrder": 5, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-cowboy-through-and-through-cover.png", "audio": "https://www.dropbox.com/scl/fi/z56vjan2o019rbk161cys/stephen-parsons-cowboy-through-and-through-MP3-mastered.mp3?rlkey=9ucwj4n7sfbmgbmm5p9xq0gtg&st=v86ipcy3&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/z56vjan2o019rbk161cys/stephen-parsons-cowboy-through-and-through-MP3-mastered.mp3?rlkey=9ucwj4n7sfbmgbmm5p9xq0gtg&st=v86ipcy3&raw=1", "videos": [], "includeOnRadio": false, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "stephen-parsons-goodbye-road", "num": "06", "title": "Goodbye Road", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 6, "albumOrder": 6, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-goodbye-road-cover.png", "audio": "https://www.dropbox.com/scl/fi/ibyrkueudq6j8ea49g9cb/version-2-stephen-parsons-goodbye-road-MP3-mastered.mp3?rlkey=m8yru8tt1zm72xyqbzvhmecjo&st=ykonh86y&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/ibyrkueudq6j8ea49g9cb/version-2-stephen-parsons-goodbye-road-MP3-mastered.mp3?rlkey=m8yru8tt1zm72xyqbzvhmecjo&st=ykonh86y&raw=1", "videos": [], "includeOnRadio": false, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "stephen-parsons-finally-at-peace", "num": "07", "title": "Finally at Peace", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 7, "albumOrder": 7, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "single", "isLatest": true, "cover": "images/covers/stephen-parsons-finally-at-peace-cover.png", "audio": "https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/usllebb1ov1mx16fsxm26/stephen-parsons-finally-at-peace-MP3-mastered.mp3?rlkey=t1xkmo6gop0uqm4zp3m121b1r&st=08kjxu9t&raw=1", "videos": [], "includeOnRadio": false, "includeOnHomepage": true, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "stephen-parsons-hold-on", "num": "08", "title": "Hold On", "artist": "Stephen Parsons", "album": "Miles from Yesterday", "trackNumber": 8, "albumOrder": 8, "albumCover": "images/covers/stephen-parsons-miles-from-yesterday-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-hold-on-cover.png", "audio": "https://www.dropbox.com/scl/fi/fd562o12izhqjv7sv5n2m/stephen-parsons-hold-on-MP3-mastered.mp3?rlkey=mukhbh1mjpm2gkgrbjxvxvpum&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/fd562o12izhqjv7sv5n2m/stephen-parsons-hold-on-MP3-mastered.mp3?rlkey=mukhbh1mjpm2gkgrbjxvxvpum&raw=1", "videos": [], "includeOnRadio": false, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "calling_in_the_silence", "num": "09", "title": "Calling in the Silence", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 1, "albumOrder": 1, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-calling-in-the-silence.png", "audio": "https://www.dropbox.com/scl/fi/qifps9vrox4dbkrsf4k5u/stephen-parsons-calling-in-the-silence-mp3.mp3?rlkey=7zz2iut6s3n23sbf8q23rot2s&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/qifps9vrox4dbkrsf4k5u/stephen-parsons-calling-in-the-silence-mp3.mp3?rlkey=7zz2iut6s3n23sbf8q23rot2s&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "rise_up", "num": "10", "title": "Rise Up", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 2, "albumOrder": 2, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-rise-up-cover.png", "audio": "https://www.dropbox.com/scl/fi/fgz0bbtwwf0e9wlkm8org/stephen-parsons-rise-up-mp3.mp3?rlkey=6yh8ebyatwtvovct94a9nj4xn&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/fgz0bbtwwf0e9wlkm8org/stephen-parsons-rise-up-mp3.mp3?rlkey=6yh8ebyatwtvovct94a9nj4xn&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "love_for_eternity", "num": "11", "title": "Love for Eternity", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 3, "albumOrder": 3, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-love-for-eternity-cover.png", "audio": "https://www.dropbox.com/scl/fi/ykzghssn5bi44z14r0fhb/stephen-parsons-love-for-eternity-mp3.mp3?rlkey=71rtz64wtlfemaydj937xtel9&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/ykzghssn5bi44z14r0fhb/stephen-parsons-love-for-eternity-mp3.mp3?rlkey=71rtz64wtlfemaydj937xtel9&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "stephen-parsons-just-move-on", "num": "12", "title": "Just Move On", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 4, "albumOrder": 4, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "album track", "isLatest": false, "cover": "images/covers/stephen-parsons-just-move-on-cover.png", "audio": "https://www.dropbox.com/scl/fi/0jh7i1oix1yhh5jyc51n2/just-move-on.mp3?rlkey=duqmyacqvmc1ghcqeb8pkrs8k&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/0jh7i1oix1yhh5jyc51n2/just-move-on.mp3?rlkey=duqmyacqvmc1ghcqeb8pkrs8k&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "run_to_his_heart", "num": "13", "title": "Run to His Heart", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 5, "albumOrder": 5, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-run-to-his-heart-cover.png", "audio": "https://www.dropbox.com/scl/fi/k18bdosdhrhi0kggek6q0/stephen-parsons-run-to-his-heart-mp3.mp3?rlkey=2xp47q5q2ysrsgke184sx8rau&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/k18bdosdhrhi0kggek6q0/stephen-parsons-run-to-his-heart-mp3.mp3?rlkey=2xp47q5q2ysrsgke184sx8rau&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "thank_you_mom_and_dad", "num": "14", "title": "Thank You Mom and Dad", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 6, "albumOrder": 6, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-thank-you-mom-and-dad-cover.png", "audio": "https://www.dropbox.com/scl/fi/09pimczovbjl5bbjqoxjf/stephen-parsons-thank-you-mom-and-dad-mp3.mp3?rlkey=v5qac8t8s945oe016y1p2lnej&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/09pimczovbjl5bbjqoxjf/stephen-parsons-thank-you-mom-and-dad-mp3.mp3?rlkey=v5qac8t8s945oe016y1p2lnej&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "wide_open_silence", "num": "15", "title": "Wide Open Silence", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 7, "albumOrder": 7, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-wide-open-silence-cover.png", "audio": "https://www.dropbox.com/scl/fi/4wt3mx9s3woo05d7ff5ei/stephen-parsons-wide-open-silence-mp3.mp3?rlkey=xak7nxx0xb0s9ivrn6azgpbt8&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/4wt3mx9s3woo05d7ff5ei/stephen-parsons-wide-open-silence-mp3.mp3?rlkey=xak7nxx0xb0s9ivrn6azgpbt8&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "moms_love", "num": "16", "title": "Mom's Love", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 8, "albumOrder": 8, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-moms-love-cover.png", "audio": "https://www.dropbox.com/scl/fi/hz1ptkb0eyj06hxe34jvi/stephen-parsons-moms-love-mp3.mp3?rlkey=n4h4u0b64mikukb5inkomx6am&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/hz1ptkb0eyj06hxe34jvi/stephen-parsons-moms-love-mp3.mp3?rlkey=n4h4u0b64mikukb5inkomx6am&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "my_daughters_heart", "num": "17", "title": "My Daughter's Heart", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 9, "albumOrder": 9, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-my-daughters-heart-cover.png", "audio": "https://www.dropbox.com/scl/fi/czv2skkkp8c3nggo8ngml/stephen-parsons-my-daughters-heart-mp3.mp3?rlkey=keaw0zy3n5zk60igwk8mchqc5&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/czv2skkkp8c3nggo8ngml/stephen-parsons-my-daughters-heart-mp3.mp3?rlkey=keaw0zy3n5zk60igwk8mchqc5&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "done_with_the_damage", "num": "18", "title": "Done With The Damage", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 10, "albumOrder": 10, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-done-with-the-damage-cover.png", "audio": "https://www.dropbox.com/scl/fi/oww767j5mv9zhebw4qnqh/stephen-parsons-done-with-the-damage.mp3.mp3?rlkey=m50njubs1y0k40ijrttlkw1ts&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/oww767j5mv9zhebw4qnqh/stephen-parsons-done-with-the-damage.mp3.mp3?rlkey=m50njubs1y0k40ijrttlkw1ts&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {}}, {"id": "stephen-parsons-here-and-now", "num": "19", "title": "Here and Now", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 11, "albumOrder": 11, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "album track", "isLatest": false, "cover": "images/covers/stephen-parsons-here-and-now-cover.png", "audio": "https://www.dropbox.com/scl/fi/6xy8sv8sze431x44kj3j7/stephen-parsons-here-and-now-mp3.mp3?rlkey=5axs5kd0363obn4i6gjanufba&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/6xy8sv8sze431x44kj3j7/stephen-parsons-here-and-now-mp3.mp3?rlkey=5axs5kd0363obn4i6gjanufba&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "stephen-parsons-finally-alive", "num": "20", "title": "Finally Alive", "artist": "Stephen Parsons", "album": "Touches of the Heart", "trackNumber": 12, "albumOrder": 12, "albumCover": "images/covers/stephen-parsons-touches-of-the-heart-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/stephen-parsons-finally-alive-cover.png", "audio": "https://www.dropbox.com/scl/fi/0ernzio6gq5ttmywlvkr0/stephen-parsons-finally-alive-mp3.mp3?rlkey=mv3dasyg5uxx2sqv1q1fi48mv&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/0ernzio6gq5ttmywlvkr0/stephen-parsons-finally-alive-mp3.mp3?rlkey=mv3dasyg5uxx2sqv1q1fi48mv&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}], "hasVideoSection": true, "easterEgg": null}</script>
 <script>
 const DATA = JSON.parse(document.getElementById('artist-data').textContent);
 const SONGS = DATA.songs || [];
@@ -1499,7 +1525,7 @@ function renderAlbums() {
     albums.get(album).push(song);
   });
 
-  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div></div>';
+  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div>' + (DATA.easterEgg ? '<button id="egg-badge" class="egg-badge" onclick="openEggModal()" title="Hmm...">' + esc(DATA.easterEgg.badge || 'ðµ') + '</button>' : '') + '</div>';
 
   Array.from(albums.entries()).forEach(([album, songs], idx) => {
     const orderedSongs = [...songs].sort((a, b) => trackOrder(a) - trackOrder(b) || String(a.title || '').localeCompare(String(b.title || '')));
@@ -1514,6 +1540,7 @@ function renderAlbums() {
           <div class="track-title" title="${esc(song.title)}">${esc(song.title)}</div>
           <div class="track-badge-cell">${latestBadge}</div>
           <button class="track-play-btn" onclick="playSongById('${esc(song.id)}')" aria-label="Play ${esc(song.title)}">&#9654;</button>
+          ${eggAltButton(song)}
         </div>
         ${streamingRow(song)}
       `;
@@ -1563,6 +1590,7 @@ function renderAlbums() {
               <span class="album-badge">Album</span>
               <h2 class="album-title">${esc(album)}</h2>
               <span class="album-artist-inline">${esc(DATA.artist.name)}</span>
+              <button class="album-share-btn" onclick="event.stopPropagation();shareAlbum('${esc(album)}')" title="Share this album" aria-label="Share this album"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
             </div>
             <div class="tracklist">${trackRows}</div>
           </div>
@@ -1588,6 +1616,29 @@ window.toggleAlbum = function(slug) {
   if (chevron) chevron.style.transform = isOpen ? 'rotate(-90deg)' : 'rotate(0deg)';
 };
 
+function htrSlugify(text) {
+  text = String(text || '').toLowerCase();
+  text = text.split('&').join('and');
+  text = text.split(String.fromCharCode(39)).join('');
+  text = text.split(String.fromCharCode(8217)).join('');
+  text = text.split(String.fromCharCode(8216)).join('');
+  text = text.replace(/[^a-z0-9]+/g, '-');
+  return text.replace(/^-+|-+$/g, '');
+}
+window.shareAlbum = function(albumName) {
+  var artistSlug = DATA.artist.id;
+  var albumSlug = htrSlugify(albumName);
+  var url = 'https://hellotexasrecords.com/album/' + artistSlug + '/' + albumSlug + '/';
+  var shareTitle = albumName + ' by ' + DATA.artist.name;
+  if (navigator.share) {
+    navigator.share({ title: shareTitle, url: url }).catch(function(){});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function(){ eggToast('Link copied'); }).catch(function(){ eggToast(url); });
+  } else {
+    window.prompt('Copy this link:', url);
+  }
+};
+
 function playLatest() {
   const latest = SONGS.find(s => s.isLatest) || SONGS[0];
   if (latest) playSongById(latest.id);
@@ -1603,7 +1654,7 @@ function playIndex(idx) {
   audio.src = song.audio || song.audioSrc;
   document.getElementById('p-thumb').src = songCover(song);
   document.getElementById('p-title').textContent = song.title;
-  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} • ${song.album || ''}`;
+  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} â¢ ${song.album || ''}`;
   document.getElementById('player').classList.add('visible');
   audio.play();
   try { if (typeof gtag === 'function') gtag('event', 'play_song', { song_id: song.id, song_title: song.title, artist: song.artist || DATA.artist.name, album: song.album || '' }); } catch(e) {}
@@ -1674,6 +1725,121 @@ renderVideo();
 renderAlbums();
 PLAY_ORDER = computePlayOrder();
 restoreShuffleState();
+initEasterEgg();
+
+function eggUnlockKey() {
+  return 'htr_egg_unlocked_' + ((DATA.artist && DATA.artist.id) || 'artist');
+}
+function eggIsUnlocked() {
+  try { return localStorage.getItem(eggUnlockKey()) === '1'; } catch(e) { return false; }
+}
+function eggNormTitle(t) {
+  return String(t || '').toLowerCase()
+    .replace(/\(acoustic\)|\(studio\)|\(original mix\)/g, '')
+    .replace(/[^a-z0-9 ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function eggAltButton(song) {
+  if (!DATA.easterEgg || !eggIsUnlocked()) return '';
+  const alt = DATA.easterEgg.alternates[eggNormTitle(song.title)];
+  if (!alt) return '';
+  var q = String.fromCharCode(39);
+  return '<button class="egg-alt-btn" onclick="event.stopPropagation();playEggAlt(' + q + esc(alt.id) + q + ')" title="Play alternate version" aria-label="Play alternate version of ' + esc(song.title) + '">&#8635;</button>';
+}
+function playEggAlt(id) {
+  if (!DATA.easterEgg) return;
+  const alts = Object.values(DATA.easterEgg.alternates || {});
+  const song = alts.find(function(s) { return s.id === id; });
+  if (!song || !(song.audio || song.audioSrc)) return;
+  currentIndex = -1;
+  audio.src = song.audio || song.audioSrc;
+  document.getElementById('p-thumb').src = songCover(song);
+  document.getElementById('p-title').textContent = song.title;
+  document.getElementById('p-sub').textContent = (song.artist || DATA.artist.name) + ' â¢ ' + (song.album || '') + ' (alt)';
+  document.getElementById('player').classList.add('visible');
+  audio.play();
+  document.getElementById('p-playbtn').innerHTML = '&#10074;&#10074;';
+}
+function eggHintForCurrentSong() {
+  if (!DATA.easterEgg) return;
+  var msg;
+  var song = currentIndex >= 0 ? SONGS[currentIndex] : null;
+  if (song && eggNormTitle(song.title) === DATA.easterEgg.clueSongKey) {
+    msg = DATA.easterEgg.clue2;
+  } else if (song) {
+    msg = DATA.easterEgg.hints[eggNormTitle(song.title)] || DATA.easterEgg.defaultHint;
+  } else {
+    msg = DATA.easterEgg.defaultHint;
+  }
+  eggToast(msg);
+}
+function eggToast(msg) {
+  var el = document.getElementById('egg-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'egg-toast';
+    el.className = 'egg-toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('visible');
+  clearTimeout(window.__eggToastTimer);
+  window.__eggToastTimer = setTimeout(function() { el.classList.remove('visible'); }, 4000);
+}
+function openEggModal() {
+  if (!DATA.easterEgg) return;
+  var body = document.getElementById('egg-modal-body');
+  if (eggIsUnlocked()) {
+    body.innerHTML = '<h3>Found it.</h3><p class="egg-feedback">Already cracked â check the discography for the alternate versions.</p>';
+  } else {
+    body.innerHTML =
+      '<h3>' + esc(DATA.easterEgg.question) + '</h3>' +
+      '<input id="egg-answer-1" type="text" placeholder="First artist">' +
+      '<input id="egg-answer-2" type="text" placeholder="Second artist">' +
+      '<div><span class="egg-hint-link" onclick="eggShowHint()">Need a hint?</span></div>' +
+      '<div id="egg-hint-text" class="egg-feedback"></div>' +
+      '<div><button class="egg-submit" onclick="checkEggAnswer()">Submit</button></div>' +
+      '<div id="egg-feedback" class="egg-feedback"></div>';
+  }
+  document.getElementById('egg-modal-backdrop').style.display = 'flex';
+}
+function closeEggModal() {
+  document.getElementById('egg-modal-backdrop').style.display = 'none';
+}
+var __eggHintStage = 0;
+function eggShowHint() {
+  __eggHintStage++;
+  var el = document.getElementById('egg-hint-text');
+  if (!el) return;
+  if (__eggHintStage === 1) el.textContent = DATA.easterEgg.clue1;
+  else el.textContent = DATA.easterEgg.clue2;
+}
+function eggAnswerMatches(value, group) {
+  var v = String(value || '').toLowerCase().trim();
+  return (group || []).some(function(accepted) { return v === String(accepted).toLowerCase().trim(); });
+}
+function checkEggAnswer() {
+  var a1 = document.getElementById('egg-answer-1').value;
+  var a2 = document.getElementById('egg-answer-2').value;
+  var groups = DATA.easterEgg.answers || [];
+  var ok1 = eggAnswerMatches(a1, groups[0]) || eggAnswerMatches(a2, groups[0]);
+  var ok2 = eggAnswerMatches(a2, groups[1]) || eggAnswerMatches(a1, groups[1]);
+  var fb = document.getElementById('egg-feedback');
+  if (ok1 && ok2) {
+    try { localStorage.setItem(eggUnlockKey(), '1'); } catch(e) {}
+    fb.textContent = 'Got it â the alternate versions are now live in the discography.';
+    renderAlbums();
+    setTimeout(closeEggModal, 1800);
+  } else {
+    fb.textContent = 'Not quite. Try again.';
+  }
+}
+function initEasterEgg() {
+  if (!DATA.easterEgg) return;
+  var hintBtn = document.getElementById('egg-player-hint');
+  if (hintBtn) hintBtn.style.display = 'inline-block';
+}
 </script>
 </body>
 </html>

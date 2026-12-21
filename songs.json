@@ -34,7 +34,13 @@
     "cover": "images/covers/stephen-parsons-enjoy-the-ride-cover.png",
     "audio": "https://www.dropbox.com/scl/fi/zcpj2mipxvvhkmtokuwwg/stephen-parsons-enjoy-the-ride-mp3.mp3?rlkey=716hf79rpjrv2dht9arl9vtqw&raw=1",
     "audioSrc": "https://www.dropbox.com/scl/fi/zcpj2mipxvvhkmtokuwwg/stephen-parsons-enjoy-the-ride-mp3.mp3?rlkey=716hf79rpjrv2dht9arl9vtqw&raw=1",
-    "videos": [],
+    "videos": [
+      {
+        "youtube": "https://youtu.be/sQ5LEr7sf04",
+        "title": "Official Video",
+        "order": 1
+      }
+    ],
     "includeOnRadio": true,
     "includeOnHomepage": false,
     "explicit": false,
@@ -114,7 +120,11 @@
     "includeOnHomepage": false,
     "explicit": false,
     "tags": [],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   },
   {
     "id": "stephen-parsons-goodbye-road",
@@ -160,7 +170,11 @@
     "includeOnHomepage": true,
     "explicit": false,
     "tags": [],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   },
   {
     "id": "stephen-parsons-hold-on",
@@ -181,7 +195,11 @@
     "includeOnHomepage": false,
     "explicit": false,
     "tags": [],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   },
   {
     "id": "calling_in_the_silence",

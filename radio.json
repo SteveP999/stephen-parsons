@@ -24,7 +24,13 @@
       "album": "Miles from Yesterday",
       "cover": "images/covers/stephen-parsons-enjoy-the-ride-cover.png",
       "audioSrc": "https://www.dropbox.com/scl/fi/zcpj2mipxvvhkmtokuwwg/stephen-parsons-enjoy-the-ride-mp3.mp3?rlkey=716hf79rpjrv2dht9arl9vtqw&raw=1",
-      "videos": []
+      "videos": [
+        {
+          "youtube": "https://youtu.be/sQ5LEr7sf04",
+          "title": "Official Video",
+          "order": 1
+        }
+      ]
     },
     {
       "title": "Calling in the Silence",
